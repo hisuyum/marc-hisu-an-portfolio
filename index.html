@@ -20,7 +20,7 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="purged/style.css" />
     <style>
       :root {
         --bg: 255 255 255;
@@ -69,11 +69,6 @@
       body {
         background-color: rgb(var(--bg));
         color: rgb(var(--ink));
-      }
-
-      ::selection {
-        background: var(--sel-bg);
-        color: var(--sel-fg);
       }
 
       /* Coordinated color crossfade during a theme switch (only while .theme-anim is set,
@@ -289,11 +284,6 @@
 
       :root {
         color-scheme: light;
-      }
-
-      ::selection {
-        background: #0a0a0a;
-        color: #fff;
       }
 
       body {
@@ -1158,12 +1148,19 @@
           </p>
           <a
             href="mailto:marchisuan10@gmail.com"
-            class="mt-1.5 inline-flex w-fit items-center gap-2 font-mono text-[13px] text-ink hover:text-gray-500"
+            class="mt-1.5 inline-flex w-fit items-center font-mono text-ink hover:text-gray-500"
+            style="
+              font-size: 10.57px;
+              gap: 5px;
+              margin-right: 12px;
+              white-space: nowrap;
+            "
           >
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              class="h-[1.15em] w-[1.15em] shrink-0"
+              class="shrink-0"
+              style="width: 1.1em; height: 1.1em"
             >
               <rect
                 x="3"
@@ -1246,33 +1243,33 @@
           >
             <a
               href="#project"
-              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
-            >
-              Project</a
+              onclick="closeMobileNav()"
+              class="w-fit text-gray-700 hover:text-ink"
+              >Project</a
             >
             <a
               href="#skills"
-              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
-            >
-              Skills</a
+              onclick="closeMobileNav()"
+              class="w-fit text-gray-700 hover:text-ink"
+              >Skills</a
             >
             <a
               href="#certifications"
-              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
-            >
-              Certifications</a
+              onclick="closeMobileNav()"
+              class="w-fit text-gray-700 hover:text-ink"
+              >Certifications</a
             >
             <a
               href="#education"
-              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
-            >
-              Education</a
+              onclick="closeMobileNav()"
+              class="w-fit text-gray-700 hover:text-ink"
+              >Education</a
             >
             <a
               href="#github"
-              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
-            >
-              Github</a
+              onclick="closeMobileNav()"
+              class="w-fit text-gray-700 hover:text-ink"
+              >GitHub</a
             >
           </div>
           <div class="my-5 h-px bg-gray-200"></div>
@@ -1389,114 +1386,67 @@
         m.classList.remove("hidden");
         m.classList.add("flex");
         document.documentElement.style.overflow = "hidden";
-
         requestAnimationFrame(() => m.classList.add("is-open"));
       }
-
       function closeMobileNav() {
         const m = document.getElementById("mobileNav");
-
         m.classList.remove("is-open");
         document.documentElement.style.overflow = "";
-
         setTimeout(() => {
           m.classList.add("hidden");
           m.classList.remove("flex");
         }, 300);
       }
-
-      // Close menu after clicking a section link
-      document.querySelectorAll("#mobileNav a[href^='#']").forEach((link) => {
-        link.addEventListener("click", () => {
-          closeMobileNav();
-        });
-      });
-
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           const m = document.getElementById("mobileNav");
-
-          if (m && !m.classList.contains("hidden")) {
-            closeMobileNav();
-          }
+          if (m && !m.classList.contains("hidden")) closeMobileNav();
         }
       });
     </script>
-    <script type="module" src="javascript/script.js"></script>
     <!-- ─────────────── Contained content ─────────────── -->
     <main id="top" class="relative z-10 site-main">
       <div class="mx-auto max-w-2xl px-6">
         <!-- ── Hero ── -->
         <section class="relative pt-20 pb-16 sm:pt-28">
-          <div
-            class="grid gap-9 sm:grid-cols-[18rem_1fr] sm:items-stretch sm:gap-10"
+          <h1
+            class="reveal d2 font-pixel text-3xl leading-none sm:text-[2.15rem]"
           >
-            <!-- Photo column -->
-            <div class="reveal d1 w-full sm:max-w-[18rem]">
-              <div class="relative">
-                <img
-                  id="profile-gaze"
-                  src="image/profile.png"
-                  data-gaze-version="1797185207"
-                  data-direction="center"
-                  alt="Marc Hisu-an"
-                  width="402"
-                  height="402"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                  class="profile-fade block h-auto w-full select-none"
-                  draggable="false"
-                />
-              </div>
-            </div>
-            <!-- Text column: on wider screens it spans the photo's height, socials pinned to its bottom edge -->
-            <div class="sm:flex sm:h-full sm:flex-col">
-              <h1
-                class="reveal d2 font-pixel text-3xl leading-none sm:text-[2.15rem]"
-              >
-                Marc Hisu-an
-              </h1>
-              <p
-                class="intro-copy reveal d3 mt-6 text-[15px] text-gray-600 sm:mt-3.5 sm:text-[13.5px]"
-              >
-                I'm a BSIT student from PLV with a passion for software
-                development and cybersecurity. I build applications and explore
-                emerging technologies.
-              </p>
-              <p
-                class="intro-copy reveal d4 mt-5 text-[15px] text-gray-600 sm:mt-2 sm:text-[13.5px]"
-              >
-                I'm driven by curiosity, continuous learning, and turning ideas
-                into practical solutions.
-              </p>
-              <!-- social links -->
-              <div
-                class="reveal d5 mt-7 flex flex-wrap sm:mt-auto sm:pt-3 items-center gap-x-3 gap-y-1.5 font-mono text-[12px] text-gray-500"
-              >
-                <a
-                  href="https://github.com/hisuyum"
-                  target="_blank"
-                  rel="noopener"
-                  class="hover:text-ink"
-                  >github ↗</a
-                >
-                <a
-                  href="https://www.facebook.com/mrchzn"
-                  target="_blank"
-                  rel="noopener"
-                  class="hover:text-ink"
-                  >facebook ↗</a
-                >
-                <a
-                  href="https://tryhackme.com/p/hisudo"
-                  target="_blank"
-                  rel="noopener"
-                  class="hover:text-ink"
-                  >tryhackme ↗</a
-                >
-              </div>
-            </div>
+            Marc Hisu-an
+          </h1>
+          <p class="intro-copy reveal d3 mt-6 text-[15px] text-gray-600">
+            BSIT student at PLV, working toward a career in software
+            development. Mobile apps and cybersecurity have most of my attention
+            lately.
+          </p>
+          <p class="intro-copy reveal d4 mt-5 text-[15px] text-gray-600">
+            I learn best by making things, so there's usually a small project on
+            my desk and something new I'm trying to figure out.
+          </p>
+          <div
+            class="reveal d5 mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[12px] text-gray-500"
+          >
+            <a
+              href="https://github.com/hisuyum"
+              target="_blank"
+              rel="noopener"
+              class="hover:text-ink"
+              >github ↗</a
+            >
+            <a
+              href="https://www.facebook.com/mrchzn"
+              target="_blank"
+              rel="noopener"
+              class="hover:text-ink"
+              >facebook ↗</a
+            >
+            <a
+              href="https://tryhackme.com/p/hisudo"
+              target="_blank"
+              rel="noopener"
+              class="hover:text-ink"
+              >tryhackme ↗</a
+            >
           </div>
         </section>
         <!-- ── Affiliations ── -->
@@ -1648,16 +1598,6 @@
           <div class="deck" data-deck>
             <article
               class="deck-card is-center rounded-2xl border border-gray-200 bg-white p-5"
-              role="button"
-              tabindex="0"
-              aria-label="Show Tarsi — Budget Tracker"
-              onclick="activateCard(this)"
-              onkeydown="
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  activateCard(this);
-                }
-              "
             >
               <div class="flex flex-wrap items-center gap-1.5">
                 <span
@@ -1885,7 +1825,7 @@
                 loading="lazy"
                 decoding="async"
                 src="image/DICT-Logo-icon_only.png"
-                alt="Cisco Introduction To Cybersecurity Badge"
+                alt="DICT Digital Workforce Hub logo"
                 class="relative h-9 w-9 rounded-md border border-gray-200 bg-white object-contain p-1"
               />
               <h3
