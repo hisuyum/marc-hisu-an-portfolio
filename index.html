@@ -1,41 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Marc Hisu-an</title>
-    <link rel="icon" type="image/jpg" href="image/favicon.jpg" />
     <meta
       name="description"
-      content="Marc Hisu-an — BSIT student, aspiring software engineer and cybersecurity enthusiast."
+      content="Marc Hisu-an — BSIT student, aspiring software developer and cybersecurity enthusiast."
     />
+    <link rel="icon" href="image/favicon.jpg" sizes="any" />
+    <link rel="icon" type="image/jpg" sizes="32x32" href="image/favicon.jpg" />
+    <link rel="icon" type="image/jpg" sizes="16x16" href="image/favicon.jpg" />
+    <!-- Geist + Geist Mono (Google Fonts), Geist Pixel (Vercel, via jsDelivr) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@300..600&family=Source+Serif+4:wght@400;500;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
     />
     <link rel="stylesheet" href="css/style.css" />
     <style>
-      @font-face {
-        font-family: "Geist Pixel";
-        src: url("https://cdn.jsdelivr.net/gh/vercel/geist-pixel-font@main/fonts/webfonts/GeistPixel-Square.woff2")
-          format("woff2");
-        font-display: swap;
-      }
-      .font-sans {
-        font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
-      }
-      .font-mono {
-        font-family:
-          "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      }
-      .font-pixel {
-        font-family: "Geist Pixel", "Geist Mono", ui-monospace, monospace;
-      }
-
       :root {
-        color-scheme: light;
         --bg: 255 255 255;
         --ink: 10 10 10;
         --g50: 250 250 250;
@@ -53,6 +40,7 @@
         --sel-bg: #0a0a0a;
         --sel-fg: #ffffff;
       }
+
       html.dark {
         --bg: 12 12 15;
         --ink: 244 244 245;
@@ -72,27 +60,25 @@
         --sel-fg: #0a0a0a;
         color-scheme: dark;
       }
+
+      /* themed base prevents a flash while the compiled stylesheet loads */
       html {
         background-color: rgb(var(--bg));
-        scroll-behavior: smooth;
       }
+
       body {
         background-color: rgb(var(--bg));
         color: rgb(var(--ink));
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
       }
+
       ::selection {
         background: var(--sel-bg);
         color: var(--sel-fg);
       }
 
-      /* Jump-to-section offset (clears the sticky mobile header) */
-      section[id] {
-        scroll-margin-top: 4rem;
-      }
-
-      /* Theme crossfade */
+      /* Coordinated color crossfade during a theme switch (only while .theme-anim is set,
+       so it never interferes with hover/scroll transitions). Used as the base, and as the
+       fallback for browsers without the View Transitions API. */
       html.theme-anim,
       html.theme-anim *,
       html.theme-anim *::before,
@@ -106,11 +92,14 @@
           box-shadow 0.5s ease,
           outline-color 0.5s ease !important;
       }
+
+      /* View Transitions: replace the default crossfade with a clean circular reveal (driven in JS). */
       ::view-transition-old(root),
       ::view-transition-new(root) {
         animation: none;
         mix-blend-mode: normal;
       }
+
       @media (prefers-reduced-motion: reduce) {
         html.theme-anim,
         html.theme-anim *,
@@ -120,19 +109,9 @@
         }
       }
 
-      /* Halftone */
-      .halftone {
-        background-image: radial-gradient(
-          circle at center,
-          rgba(10, 10, 10, 0.9) 1px,
-          transparent 1.6px
-        );
-        background-size: 9px 9px;
-      }
-      .halftone-wide {
-        background-size: 13px 13px;
-      }
+      /* monochrome halftone dot field flips to light dots in dark mode */
       html.dark .halftone,
+      html.dark .halftone-dense,
       html.dark .halftone-wide {
         background-image: radial-gradient(
           circle at center,
@@ -140,200 +119,29 @@
           transparent 1.6px
         );
       }
-      .mask-tr {
-        -webkit-mask-image: radial-gradient(
-          ellipse 80% 80% at 100% 0%,
-          #000 0%,
-          transparent 65%
-        );
-        mask-image: radial-gradient(
-          ellipse 80% 80% at 100% 0%,
-          #000 0%,
-          transparent 65%
-        );
-      }
-      .mask-bl {
-        -webkit-mask-image: radial-gradient(
-          ellipse 80% 80% at 0% 100%,
-          #000 0%,
-          transparent 65%
-        );
-        mask-image: radial-gradient(
-          ellipse 80% 80% at 0% 100%,
-          #000 0%,
-          transparent 65%
-        );
-      }
-      .mask-fade-x {
-        -webkit-mask-image: linear-gradient(
-          to right,
-          transparent,
-          #000 30%,
-          #000 70%,
-          transparent
-        );
-        mask-image: linear-gradient(
-          to right,
-          transparent,
-          #000 30%,
-          #000 70%,
-          transparent
+
+      html.dark .halftone-fine {
+        background-image: radial-gradient(
+          circle at center,
+          var(--halftone) 0.8px,
+          transparent 1.3px
         );
       }
 
-      /* Entrance */
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      .reveal {
-        opacity: 0;
-        animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-      .d1 {
-        animation-delay: 0.05s;
-      }
-      .d2 {
-        animation-delay: 0.12s;
-      }
-      .d3 {
-        animation-delay: 0.19s;
-      }
-      .d4 {
-        animation-delay: 0.26s;
-      }
-      .d5 {
-        animation-delay: 0.33s;
-      }
-      a,
-      button {
-        transition:
-          color 0.2s,
-          background-color 0.2s,
-          border-color 0.2s,
-          opacity 0.2s,
-          transform 0.2s;
+      html.dark .halftone-white {
+        background-image: radial-gradient(
+          circle at center,
+          rgb(var(--bg)) 1px,
+          transparent 1.5px
+        );
       }
 
-      /* Intro tags */
-      .intro-copy {
-        line-height: 2.15;
-      }
-      .intro-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3em;
-        padding: 0.15em 0.6em;
-        border-radius: 999px;
-        background: rgb(var(--g100));
-        color: rgb(var(--ink));
-        font-weight: 500;
-        line-height: 1.45;
-        white-space: nowrap;
-      }
-      .intro-tag svg {
-        width: 1.05em;
-        height: 1.05em;
-        flex: none;
+      /* dark dithered/halftone PNG textures -> invert to light so they show on dark surfaces */
+      html.dark .dither-corner {
+        filter: invert(1);
       }
 
-      /* Card deck */
-      .deck {
-        position: relative;
-        height: 19rem;
-        margin-inline: calc(50% - 50vw);
-        overflow-x: clip;
-        overflow-y: visible;
-      }
-      @supports not (overflow-x: clip) {
-        .deck {
-          overflow-x: hidden;
-        }
-      }
-      @media (min-width: 640px) {
-        .deck {
-          height: 17rem;
-        }
-      }
-      @media (min-width: 768px) {
-        .deck {
-          margin-inline: 0;
-          overflow: visible;
-        }
-      }
-      .deck-card {
-        position: absolute;
-        top: 0.75rem;
-        left: 50%;
-        width: 18rem;
-        margin-left: -9rem;
-        transform-origin: center bottom;
-        transition:
-          transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.35s ease;
-        will-change: transform;
-        outline: none;
-      }
-      @media (min-width: 640px) {
-        .deck-card {
-          width: 20.5rem;
-          margin-left: -10.25rem;
-        }
-      }
-      .deck-card.is-center {
-        transform: none;
-        z-index: 30;
-        box-shadow: 0 26px 55px -22px rgba(10, 10, 10, 0.3);
-      }
-      .deck-card.is-left {
-        transform: translateX(-40%) translateY(14px) rotate(-16deg) scale(0.88);
-        z-index: 10;
-        box-shadow: 0 16px 32px -18px rgba(10, 10, 10, 0.25);
-        cursor: pointer;
-      }
-      .deck-card.is-right {
-        transform: translateX(40%) translateY(14px) rotate(16deg) scale(0.88);
-        z-index: 20;
-        box-shadow: 0 16px 32px -18px rgba(10, 10, 10, 0.25);
-        cursor: pointer;
-      }
-      .deck-card.is-left::after,
-      .deck-card.is-right::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: rgb(var(--bg) / 0.4);
-        transition: background 0.35s ease;
-        pointer-events: none;
-      }
-      .deck-card.is-left:hover::after,
-      .deck-card.is-right:hover::after {
-        background: rgb(var(--bg) / 0);
-      }
-      .deck-card.is-center:hover {
-        transform: translateY(-7px) scale(1.015);
-        box-shadow: 0 34px 65px -22px rgba(10, 10, 10, 0.34);
-      }
-      .deck-card.is-left:hover {
-        transform: translateX(-45%) translateY(2px) rotate(-12deg) scale(0.92);
-        z-index: 25;
-      }
-      .deck-card.is-right:hover {
-        transform: translateX(45%) translateY(2px) rotate(12deg) scale(0.92);
-        z-index: 25;
-      }
-      .deck-card:not(.is-center) a {
-        pointer-events: none;
-      }
-
-      /* Theme switcher */
+      /* ── theme switcher (sidebar) ───────────────────────────── */
       .theme-switch {
         display: inline-flex;
         align-items: center;
@@ -342,6 +150,7 @@
         border: 1px solid rgb(var(--g200));
         border-radius: 9999px;
       }
+
       .theme-opt {
         display: inline-flex;
         align-items: center;
@@ -350,100 +159,23 @@
         height: 1.35rem;
         border-radius: 9999px;
         color: rgb(var(--g400));
+        transition:
+          color 0.2s,
+          background-color 0.2s;
       }
+
       .theme-opt:hover {
         color: rgb(var(--ink));
       }
+
       .theme-opt.is-active {
         background: rgb(var(--g100));
         color: rgb(var(--ink));
       }
+
       .theme-opt svg {
         width: 13px;
         height: 13px;
-      }
-
-      /* Mobile nav */
-      #mobileNav {
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      #mobileNav.is-open {
-        opacity: 1;
-      }
-      #mobileNav .mnav-group {
-        opacity: 0;
-        transform: translateY(12px);
-        transition:
-          opacity 0.45s ease,
-          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      #mobileNav.is-open .mnav-group {
-        opacity: 1;
-        transform: none;
-      }
-
-      /* Desktop sidebar email: fills the space between the 28px left padding and the 29px right gap */
-      @media (min-width: 1024px) {
-        nav[data-guide="sidebar"] {
-          padding: 32px 28px 36px !important;
-        }
-        nav[data-guide="sidebar"] .nav-email-wrap {
-          margin: 0 !important;
-          padding: 0 !important;
-        }
-        nav[data-guide="sidebar"] a.nav-email {
-          display: flex !important;
-          flex-direction: row !important;
-          flex-wrap: nowrap !important;
-          align-items: center !important;
-          justify-content: flex-start !important;
-          gap: 6px !important;
-          width: 100% !important;
-          margin: 0.375rem 0 0 !important;
-          padding: 0 !important;
-          white-space: nowrap !important;
-        }
-        nav[data-guide="sidebar"] a.nav-email svg {
-          flex: none !important;
-          width: 1.15em !important;
-          height: 1.15em !important;
-        }
-        nav[data-guide="sidebar"] a.nav-email .nav-email-text {
-          display: inline !important;
-          white-space: nowrap !important;
-        }
-      }
-      /* Keep the mobile header pinned while the browser toolbar hides */
-      html,
-      body {
-        overflow-x: clip;
-      }
-      @media (max-width: 1023px) {
-        .mobile-header {
-          position: fixed !important;
-          top: 0 !important;
-          left: 0;
-          right: 0;
-          transform: translate3d(0, 0, 0);
-          -webkit-transform: translate3d(0, 0, 0);
-          will-change: transform;
-          -webkit-backdrop-filter: none;
-          backdrop-filter: none;
-          background-color: rgb(var(--bg)) !important;
-        }
-      }
-      @media (max-width: 639px) {
-        section[aria-label="Affiliations"] .font-semibold {
-          font-size: 9.5px !important;
-          line-height: 1.3;
-          overflow-wrap: anywhere;
-        }
-        section[aria-label="Affiliations"] .uppercase {
-          white-space: normal !important;
-          font-size: 9px !important;
-          line-height: 1.3;
-        }
       }
     </style>
     <script>
@@ -472,14 +204,19 @@
         }
         function setClass(p) {
           root.classList.toggle("dark", isDark(p));
-          document.querySelectorAll("[data-theme-opt]").forEach(function (el) {
-            el.classList.toggle(
-              "is-active",
-              el.getAttribute("data-theme-opt") === p,
-            );
-          });
+          try {
+            document
+              .querySelectorAll("[data-theme-opt]")
+              .forEach(function (el) {
+                el.classList.toggle(
+                  "is-active",
+                  el.getAttribute("data-theme-opt") === p,
+                );
+              });
+          } catch (e) {}
         }
         function crossfade(p) {
+          // coordinated CSS color transition
           root.classList.add("theme-anim");
           setClass(p);
           clearTimeout(animT);
@@ -488,13 +225,14 @@
           }, 520);
         }
         function reveal(p, x, y) {
+          // circular wipe from (x,y) via View Transitions
           const r = Math.hypot(
             Math.max(x, innerWidth - x),
             Math.max(y, innerHeight - y),
           );
-          const vt = document.startViewTransition(function () {
+          const vt = (root.__vt = document.startViewTransition(function () {
             setClass(p);
-          });
+          }));
           vt.ready
             .then(function () {
               root.animate(
@@ -521,17 +259,17 @@
             setClass(p);
             return;
           }
+          // no visual flip, just sync active state
           if (reduce || !document.startViewTransition) {
             crossfade(p);
             return;
           }
-          reveal(
-            p,
-            (ev && ev.clientX) || innerWidth,
-            (ev && ev.clientY) || innerHeight,
-          );
+          const x = (ev && ev.clientX) || innerWidth,
+            y = (ev && ev.clientY) || innerHeight;
+          reveal(p, x, y);
         };
-        root.classList.toggle("dark", isDark(pref()));
+        setClass(pref());
+        // no-FOUC: instant on load, follow device by default
         if (mq)
           mq.addEventListener("change", function () {
             if (pref() === "system") crossfade("system");
@@ -541,12 +279,389 @@
         });
       })();
     </script>
-    <script src="js/script.js" defer></script>
+    <style>
+      @font-face {
+        font-family: "Geist Pixel";
+        src: url("https://cdn.jsdelivr.net/gh/vercel/geist-pixel-font@main/fonts/webfonts/GeistPixel-Square.woff2")
+          format("woff2");
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: light;
+      }
+
+      ::selection {
+        background: #0a0a0a;
+        color: #fff;
+      }
+
+      body {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* ── Halftone dot texture ─────────────────────────────── */
+      .halftone {
+        background-image: radial-gradient(
+          circle at center,
+          rgba(10, 10, 10, 0.9) 1px,
+          transparent 1.6px
+        );
+        background-size: 9px 9px;
+      }
+
+      .halftone-dense {
+        background-size: 6px 6px;
+      }
+
+      .halftone-wide {
+        background-size: 13px 13px;
+      }
+
+      /* Radial / linear masks that fade the dot field — the classic halftone gradient */
+      .mask-tr {
+        -webkit-mask-image: radial-gradient(
+          ellipse 80% 80% at 100% 0%,
+          #000 0%,
+          transparent 65%
+        );
+        mask-image: radial-gradient(
+          ellipse 80% 80% at 100% 0%,
+          #000 0%,
+          transparent 65%
+        );
+      }
+
+      .mask-bl {
+        -webkit-mask-image: radial-gradient(
+          ellipse 80% 80% at 0% 100%,
+          #000 0%,
+          transparent 65%
+        );
+        mask-image: radial-gradient(
+          ellipse 80% 80% at 0% 100%,
+          #000 0%,
+          transparent 65%
+        );
+      }
+
+      .mask-l {
+        -webkit-mask-image: radial-gradient(
+          ellipse 70% 60% at 0% 50%,
+          #000 0%,
+          transparent 70%
+        );
+        mask-image: radial-gradient(
+          ellipse 70% 60% at 0% 50%,
+          #000 0%,
+          transparent 70%
+        );
+      }
+
+      .mask-circle {
+        -webkit-mask-image: radial-gradient(
+          circle at center,
+          #000 35%,
+          transparent 70%
+        );
+        mask-image: radial-gradient(
+          circle at center,
+          #000 35%,
+          transparent 70%
+        );
+      }
+
+      .mask-fade-x {
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          #000 30%,
+          #000 70%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          #000 30%,
+          #000 70%,
+          transparent
+        );
+      }
+
+      /* Dots strongest at the bottom, fading upward */
+      .mask-up {
+        -webkit-mask-image: linear-gradient(to top, #000, transparent 80%);
+        mask-image: linear-gradient(to top, #000, transparent 80%);
+      }
+
+      /* The photo's bottom edge dissolves so the halftone shows through */
+      .photo-dissolve {
+        -webkit-mask-image: linear-gradient(to top, transparent 1%, #000 33%);
+        mask-image: linear-gradient(to top, transparent 1%, #000 33%);
+      }
+
+      /* Fine, dense halftone that begins at the photo edge and fades downward */
+      .halftone-fine {
+        background-image: radial-gradient(
+          circle at center,
+          rgba(10, 10, 10, 0.9) 0.8px,
+          transparent 1.3px
+        );
+        background-size: 5px 5px;
+      }
+
+      .mask-down {
+        -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+        mask-image: linear-gradient(to bottom, #000, transparent);
+      }
+
+      /* The photo's bottom edge fades out to the white page */
+      .photo-fade-bottom {
+        -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+        mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+      }
+
+      /* ── Entrance ─────────────────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .d1 {
+        animation-delay: 0.05s;
+      }
+
+      .d2 {
+        animation-delay: 0.12s;
+      }
+
+      .d3 {
+        animation-delay: 0.19s;
+      }
+
+      .d4 {
+        animation-delay: 0.26s;
+      }
+
+      .d5 {
+        animation-delay: 0.33s;
+      }
+
+      .d6 {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+
+        50% {
+          opacity: 0.25;
+        }
+      }
+
+      .pulse-dot {
+        animation: blink 1.8s ease-in-out infinite;
+      }
+
+      a,
+      button {
+        transition:
+          color 0.2s,
+          background-color 0.2s,
+          border-color 0.2s,
+          opacity 0.2s,
+          transform 0.2s;
+      }
+
+      .rec-quote {
+        font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      }
+
+      /* Inline accents in the introduction. */
+      .intro-copy {
+        line-height: 2.15;
+      }
+
+      @media (min-width: 640px) {
+        .intro-copy {
+          line-height: 1.95;
+        }
+      }
+
+      /* Sloped fade: full strength around the face, falling away diagonally
+           toward the bottom corners so the shoulders and torso melt into the page */
+      .profile-fade {
+        -webkit-mask-image:
+          radial-gradient(
+            ellipse 62% 78% at 50% 30%,
+            #000 50%,
+            rgb(0 0 0 / 0.55) 72%,
+            transparent 100%
+          ),
+          linear-gradient(to bottom, #000 50%, transparent 96%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          radial-gradient(
+            ellipse 62% 78% at 50% 30%,
+            #000 50%,
+            rgb(0 0 0 / 0.55) 72%,
+            transparent 100%
+          ),
+          linear-gradient(to bottom, #000 50%, transparent 96%);
+        mask-composite: intersect;
+      }
+
+      /* Phones: slide the photo left so the face lines up with the left-aligned text below */
+      @media (max-width: 639px) {
+        section[aria-label="Affiliations"] .font-semibold {
+          font-size: 9.5px !important;
+          line-height: 1.3;
+          overflow-wrap: anywhere;
+        }
+        section[aria-label="Affiliations"] .uppercase {
+          white-space: normal !important;
+          font-size: 9px !important;
+          line-height: 1.3;
+        }
+      }
+
+      /* ── Spotlight card deck ──────────────────────────────── */
+      .deck {
+        position: relative;
+        height: 19rem;
+        margin-inline: calc(50% - 50vw);
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+
+      @supports not (overflow-x: clip) {
+        .deck {
+          overflow-x: hidden;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .deck {
+          height: 17rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .deck {
+          margin-inline: 0;
+          overflow: visible;
+        }
+      }
+
+      .deck-card {
+        position: absolute;
+        top: 0.75rem;
+        left: 50%;
+        width: 18rem;
+        margin-left: -9rem;
+        transform-origin: center bottom;
+        transition:
+          transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease,
+          opacity 0.35s ease;
+        will-change: transform;
+        outline: none;
+      }
+
+      @media (min-width: 640px) {
+        .deck-card {
+          width: 20.5rem;
+          margin-left: -10.25rem;
+        }
+      }
+
+      .deck-card.is-center {
+        transform: translateY(0) rotate(0deg) scale(1);
+        z-index: 30;
+        box-shadow: 0 26px 55px -22px rgba(10, 10, 10, 0.3);
+      }
+
+      .deck-card.is-left {
+        transform: translateX(-40%) translateY(14px) rotate(-16deg) scale(0.88);
+        z-index: 10;
+        box-shadow: 0 16px 32px -18px rgba(10, 10, 10, 0.25);
+        cursor: pointer;
+      }
+
+      .deck-card.is-right {
+        transform: translateX(40%) translateY(14px) rotate(16deg) scale(0.88);
+        z-index: 20;
+        box-shadow: 0 16px 32px -18px rgba(10, 10, 10, 0.25);
+        cursor: pointer;
+      }
+
+      /* cards beyond three wait, hidden, behind the centre until rotated in */
+      .deck-card.is-back {
+        transform: translateY(18px) scale(0.8);
+        z-index: 5;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* dim the back cards a touch so the centre pops */
+      .deck-card.is-left::after,
+      .deck-card.is-right::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: rgb(var(--bg) / 0.4);
+        transition: background 0.35s ease;
+        pointer-events: none;
+      }
+
+      .deck-card.is-left:hover::after,
+      .deck-card.is-right:hover::after {
+        background: rgb(var(--bg) / 0);
+      }
+
+      /* hover lifts */
+      .deck-card.is-center:hover {
+        transform: translateY(-7px) scale(1.015);
+        box-shadow: 0 34px 65px -22px rgba(10, 10, 10, 0.34);
+      }
+
+      .deck-card.is-left:hover {
+        transform: translateX(-45%) translateY(2px) rotate(-12deg) scale(0.92);
+        z-index: 25;
+      }
+
+      .deck-card.is-right:hover {
+        transform: translateX(45%) translateY(2px) rotate(12deg) scale(0.92);
+        z-index: 25;
+      }
+
+      /* only the centre card's links are clickable */
+      .deck-card:not(.is-center) a {
+        pointer-events: none;
+      }
+    </style>
   </head>
   <body
     class="relative overflow-x-hidden bg-white font-sans text-ink antialiased"
   >
-    <!-- Page-wide halftone backdrop -->
+    <!-- ─────────────── Page-wide halftone backdrop ─────────────── -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0">
       <div
         class="halftone halftone-wide mask-tr absolute right-0 top-0 h-[70vh] w-[65vw] opacity-[0.16]"
@@ -555,358 +670,690 @@
         class="halftone mask-bl absolute bottom-0 left-0 h-[60vh] w-[55vw] opacity-[0.13]"
       ></div>
     </div>
+    <div data-spa-persist style="display: contents">
+      <style>
+        .reveal:not(.intro-run) {
+          opacity: 1 !important;
+          filter: none !important;
+          animation: none !important;
+        }
 
-    <!-- Desktop sidebar -->
-    <nav
-      class="fixed inset-y-0 left-0 z-50 hidden w-56 flex-col border-r border-gray-200 bg-white lg:flex"
-      style="padding: 32px 40px 36px 28px"
-    >
-      <a
-        href="index.html"
-        class="shrink-0 font-pixel text-[15px] leading-none hover:opacity-60"
-        >Marc Hisu-an</a
+        @keyframes pageEnterFadeUp {
+          from {
+            transform: translateY(10px);
+          }
+
+          to {
+            transform: none;
+          }
+        }
+
+        @keyframes introBlur {
+          from {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(10px);
+          }
+
+          to {
+            opacity: 1;
+            filter: blur(0);
+            transform: none;
+          }
+        }
+
+        /* hidden until the pieces are lined up, so nothing flashes in before its turn */
+        html.intro-pending .site-main,
+        html.intro-pending .site-nav,
+        html.intro-pending .site-mobile-bar {
+          opacity: 0;
+        }
+
+        .intro-run {
+          animation: introBlur 0.85s cubic-bezier(0.2, 0.7, 0.2, 1)
+            var(--intro-delay, 0s) both !important;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .page-enter-motion {
+            animation: pageEnterFadeUp 420ms cubic-bezier(0.2, 0, 0, 1) both !important;
+          }
+        }
+      </style>
+      <script>
+        (() => {
+          if (
+            !window.matchMedia("(prefers-reduced-motion: no-preference)")
+              .matches
+          )
+            return;
+          const root = document.documentElement;
+          root.classList.add("intro-pending");
+          const failsafe = setTimeout(
+            () => root.classList.remove("intro-pending"),
+            2500,
+          );
+
+          // The pieces to stagger: the sidebar's blocks and the content column's blocks. A tall block
+          // (over a quarter of the screen) is split into its children so the wave still reads top to bottom.
+          function pieces() {
+            const out = [];
+            const split = (el) =>
+              Array.from(el.children).forEach((c) => {
+                if (c.tagName === "SCRIPT" || c.tagName === "STYLE") return;
+                if (
+                  c.offsetHeight > innerHeight * 0.25 &&
+                  c.children.length > 0
+                )
+                  split(c);
+                else out.push(c);
+              });
+            const nav = document.querySelector(".site-nav");
+            if (nav && getComputedStyle(nav).display !== "none") {
+              Array.from(nav.children).forEach((c) => {
+                const groups = c.querySelector("[data-spa-sync]") ? c : null;
+                if (groups)
+                  Array.from(groups.children).forEach((g) =>
+                    g.hasAttribute("data-spa-sync")
+                      ? out.push(...g.children)
+                      : out.push(g),
+                  );
+                // link by link
+                else out.push(c);
+              });
+            }
+            const bar = document.querySelector(".site-mobile-bar");
+            if (bar && getComputedStyle(bar).display !== "none") out.push(bar);
+            let col =
+              document.querySelector(".site-main .mx-auto") ||
+              document.querySelector(".site-main");
+            while (col && col.children.length === 1)
+              col = col.firstElementChild;
+            if (col) split(col);
+            return out;
+          }
+
+          function play() {
+            const vh = innerHeight;
+            pieces().forEach((el) => {
+              const top = el.getBoundingClientRect().top;
+              if (top >= vh || el.offsetHeight === 0) return;
+              // below the fold: the scroll fade handles it
+              // delay follows height on screen: one downward wave across sidebar and content
+              el.style.setProperty(
+                "--intro-delay",
+                ((Math.max(0, top) / vh) * 0.65).toFixed(3) + "s",
+              );
+              el.classList.add("intro-run");
+              el.addEventListener("animationend", function end(e) {
+                if (e.target !== el || e.animationName !== "introBlur") return;
+                el.classList.remove("intro-run");
+                el.style.removeProperty("--intro-delay");
+                el.removeEventListener("animationend", end);
+              });
+            });
+            clearTimeout(failsafe);
+            root.classList.remove("intro-pending");
+            // safety net in case an animationend never arrives
+            setTimeout(
+              () =>
+                document
+                  .querySelectorAll(".intro-run")
+                  .forEach((el) => el.classList.remove("intro-run")),
+              2200,
+            );
+          }
+          document.addEventListener("DOMContentLoaded", play, {
+            once: true,
+          });
+        })();
+
+        function pageEntrance() {
+          if (
+            !window.matchMedia("(prefers-reduced-motion: no-preference)")
+              .matches ||
+            !("IntersectionObserver" in window)
+          )
+            return;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("page-enter-motion");
+                entry.target.addEventListener(
+                  "animationend",
+                  () => entry.target.classList.remove("page-enter-motion"),
+                  {
+                    once: true,
+                  },
+                );
+                observer.unobserve(entry.target);
+              });
+            },
+            {
+              threshold: 0.04,
+            },
+          );
+          document
+            .querySelectorAll(
+              "main section, main .reveal, [data-page-enter-item]",
+            )
+            .forEach((item) => {
+              if (
+                item.getBoundingClientRect().top >= window.innerHeight &&
+                !item.closest('[role="dialog"], [aria-hidden="true"]')
+              )
+                observer.observe(item);
+            });
+        }
+        document.addEventListener("DOMContentLoaded", pageEntrance, {
+          once: true,
+        });
+        document.addEventListener("spa:load", pageEntrance);
+        // after an in-place page change
+      </script>
+      <style>
+        #mobileNav {
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+
+        #mobileNav.is-open {
+          opacity: 1;
+        }
+
+        #mobileNav .mnav-group {
+          opacity: 0;
+          transform: translateY(12px);
+          transition:
+            opacity 0.45s ease,
+            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #mobileNav.is-open .mnav-group {
+          opacity: 1;
+          transform: none;
+        }
+
+        .presence-avatar {
+          width: 19px;
+          height: 19px;
+          border-radius: 50%;
+          flex: none;
+          background: rgb(var(--g100));
+          box-shadow:
+            0 0 0 1.5px rgb(var(--bg)),
+            0 0 0 2.5px rgb(var(--g200));
+        }
+
+        .presence-icons > .presence-avatar + .presence-avatar {
+          margin-left: -6px;
+        }
+
+        .presence-more {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 19px;
+          height: 19px;
+          margin-left: -6px;
+          padding: 0 5px;
+          border-radius: 999px;
+          background: rgb(var(--g200));
+          box-shadow:
+            0 0 0 1.5px rgb(var(--bg)),
+            0 0 0 2.5px rgb(var(--g300));
+          color: rgb(var(--g500));
+          font-size: 9px;
+          font-weight: 600;
+          line-height: 1;
+        }
+
+        .presence-label {
+          font-family: "Geist Pixel", "Geist Mono", monospace;
+        }
+
+        .presence-num {
+          font-weight: 700;
+          color: rgb(var(--ink));
+        }
+
+        /* the landing page's halftone corners (top-right and lower-left), shared by every other page */
+        .site-dots-tr,
+        .site-dots-bl {
+          position: fixed;
+          z-index: 0;
+          pointer-events: none;
+          background-image: radial-gradient(
+            circle at center,
+            rgba(10, 10, 10, 0.9) 1px,
+            transparent 1.6px
+          );
+        }
+
+        html.dark .site-dots-tr,
+        html.dark .site-dots-bl {
+          background-image: radial-gradient(
+            circle at center,
+            var(--halftone) 1px,
+            transparent 1.6px
+          );
+        }
+
+        .site-dots-tr {
+          right: 0;
+          top: 0;
+          width: 65vw;
+          height: 70vh;
+          opacity: 0.16;
+          background-size: 13px 13px;
+          -webkit-mask-image: radial-gradient(
+            ellipse 80% 80% at 100% 0%,
+            #000 0%,
+            transparent 65%
+          );
+          mask-image: radial-gradient(
+            ellipse 80% 80% at 100% 0%,
+            #000 0%,
+            transparent 65%
+          );
+        }
+
+        .site-dots-bl {
+          left: 0;
+          bottom: 0;
+          width: 55vw;
+          height: 60vh;
+          opacity: 0.13;
+          background-size: 9px 9px;
+          -webkit-mask-image: radial-gradient(
+            ellipse 80% 80% at 0% 100%,
+            #000 0%,
+            transparent 65%
+          );
+          mask-image: radial-gradient(
+            ellipse 80% 80% at 0% 100%,
+            #000 0%,
+            transparent 65%
+          );
+        }
+
+        /* sidebar dividers: a hairline that fades out toward both edges */
+        .nav-rule,
+        .nav-ruled::before,
+        .nav-ruled::after {
+          height: 1px;
+          background: linear-gradient(
+            to right,
+            transparent,
+            rgb(var(--g200)) 28%,
+            rgb(var(--g200)) 72%,
+            transparent
+          );
+        }
+
+        .nav-rule {
+          flex: none;
+        }
+
+        .nav-ruled {
+          position: relative;
+        }
+
+        .nav-ruled::before,
+        .nav-ruled::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+        }
+
+        .nav-ruled::before {
+          top: 0;
+        }
+
+        .nav-ruled::after {
+          bottom: 0;
+        }
+
+        /* lg+: the sidebar and the page content sit together in one centred frame. On wide screens
+       the leftover space is split evenly as a rail on each side instead of all going to the right. */
+        @media (min-width: 1024px) {
+          /* frame = sidebar (14rem) + the shared content column (max-w-2xl, 42rem, + 3rem of padding) */
+          :root {
+            --site-frame: 59rem;
+            --site-rail: max(0px, calc((100vw - var(--site-frame)) / 2));
+          }
+
+          .site-nav {
+            left: var(--site-rail);
+          }
+
+          .site-main {
+            padding-left: calc(var(--site-rail) + 14rem);
+            padding-right: var(--site-rail);
+          }
+        }
+      </style>
+      <!-- ─────────────── Sidebar (lg+): stays in view, beside the centred content ─────────────── -->
+      <nav
+        class="site-nav fixed inset-y-0 z-50 hidden w-56 flex-col px-7 py-8 lg:flex"
       >
-      <div
-        class="mt-9 flex flex-1 flex-col gap-4 overflow-y-auto font-mono text-[13px]"
-      >
-        <div class="flex flex-col gap-2.5">
-          <a
-            href="#project"
-            class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
-            >Project</a
-          >
-          <a
-            href="#skills"
-            class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
-            >Skills</a
-          >
-          <a
-            href="#certification"
-            class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
-            >Certification</a
-          >
-          <a
-            href="#education"
-            class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
-            >Education</a
-          >
-        </div>
-      </div>
-      <div class="mt-6 shrink-0">
-        <div class="mb-4 flex items-center gap-2">
-          <div class="theme-switch" role="group" aria-label="Theme">
-            <button
-              type="button"
-              data-theme-opt="system"
-              onclick="setTheme('system', event)"
-              class="theme-opt"
-              title="System"
-              aria-label="System theme"
+        <a
+          href="index.html"
+          class="shrink-0 font-pixel text-[15px] leading-none hover:opacity-60"
+          >Marc Hisu-an</a
+        >
+        <div
+          class="mt-9 flex flex-1 flex-col gap-4 overflow-y-auto font-mono text-[13px]"
+        >
+          <div class="nav-rule"></div>
+          <div class="flex flex-col gap-2.5" data-spa-sync>
+            <a
+              href="#project"
+              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
             >
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect
-                  x="3"
-                  y="4"
-                  width="18"
-                  height="13"
-                  rx="2"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <path
-                  d="M9 21h6M12 17v4"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              data-theme-opt="light"
-              onclick="setTheme('light', event)"
-              class="theme-opt"
-              title="Light"
-              aria-label="Light theme"
+              Project</a
             >
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <path
-                  d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              data-theme-opt="dark"
-              onclick="setTheme('dark', event)"
-              class="theme-opt"
-              title="Dark"
-              aria-label="Dark theme"
+            <a
+              href="#skills"
+              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
             >
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
+              Skills</a
+            >
+            <a
+              href="#certifications"
+              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
+            >
+              Certifications</a
+            >
+            <a
+              href="#education"
+              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
+            >
+              Education</a
+            >
+            <a
+              href="#github"
+              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
+            >
+              Github</a
+            >
           </div>
-          <button
-            type="button"
-            data-sound-toggle
-            data-cuelume-silent
-            class="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-gray-200 text-gray-500 hover:border-gray-300 hover:text-ink"
-            aria-pressed="false"
-            aria-label="Enable interface sounds"
-            title="Sounds off"
+        </div>
+        <div class="mt-6 shrink-0">
+          <div class="mb-4 flex items-center gap-2">
+            <div class="theme-switch" role="group" aria-label="Theme">
+              <button
+                type="button"
+                data-theme-opt="system"
+                onclick="setTheme('system', event)"
+                class="theme-opt"
+                title="System"
+                aria-label="System theme"
+              >
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="13"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="M9 21h6M12 17v4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-theme-opt="light"
+                onclick="setTheme('light', event)"
+                class="theme-opt"
+                title="Light"
+                aria-label="Light theme"
+              >
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                data-theme-opt="dark"
+                onclick="setTheme('dark', event)"
+                class="theme-opt"
+                title="Dark"
+                aria-label="Dark theme"
+              >
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="text-[12px] leading-relaxed text-gray-400">
+            Questions, ideas, or project suggestions? Email me at
+          </p>
+          <a
+            href="mailto:marchisuan10@gmail.com"
+            class="mt-1.5 inline-flex w-fit items-center gap-2 font-mono text-[13px] text-ink hover:text-gray-500"
           >
             <svg
-              data-sound-on
-              class="h-3.5 w-3.5"
               viewBox="0 0 24 24"
               fill="none"
-              aria-hidden="true"
-              hidden
+              class="h-[1.15em] w-[1.15em] shrink-0"
             >
-              <path
-                d="M5 10v4h3l4 3V7L8 10H5zM16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="2"
                 stroke="currentColor"
-                stroke-width="1.7"
+                stroke-width="1.6"
+              />
+              <path
+                d="M4 7l8 6 8-6"
+                stroke="currentColor"
+                stroke-width="1.6"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
             </svg>
-            <svg
-              data-sound-off
-              class="h-3.5 w-3.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
+            marchisuan10@gmail.com
+          </a>
+        </div>
+      </nav>
+      <!-- ─────────────── Mobile top bar (below lg) ─────────────── -->
+      <header
+        class="site-mobile-bar sticky top-0 z-50 border-b border-gray-200/70 bg-white/90 backdrop-blur-md lg:hidden"
+      >
+        <div
+          class="mx-auto flex max-w-3xl items-center justify-between px-6 py-3"
+        >
+          <a href="index.html" class="font-pixel text-[14px]">Marc Hisu-an</a>
+          <button
+            type="button"
+            onclick="openMobileNav()"
+            aria-label="Open menu"
+            class="-mr-1 p-1 text-gray-700 hover:text-ink"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
               <path
-                d="M5 10v4h3l4 3V7L8 10H5zM16 10l5 5M21 10l-5 5"
+                d="M4 7h16M4 12h16M4 17h16"
                 stroke="currentColor"
-                stroke-width="1.7"
+                stroke-width="1.6"
                 stroke-linecap="round"
-                stroke-linejoin="round"
               />
             </svg>
           </button>
         </div>
-        <p class="text-[12px] leading-relaxed text-gray-400">
-          Questions, ideas, or project suggestions? Email me at
-        </p>
-        <a
-          href="mailto:marchisuan10@gmail.com"
-          data-guide="email"
-          class="mt-1.5 inline-flex w-fit items-center gap-[5px] whitespace-nowrap font-mono text-ink hover:text-gray-500"
-          style="font-size: 10.9px"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            class="shrink-0"
-            style="width: 1.1em; height: 1.1em"
-          >
-            <rect
-              x="3"
-              y="5"
-              width="18"
-              height="14"
-              rx="2"
-              stroke="currentColor"
-              stroke-width="1.6"
-            />
-            <path
-              d="M4 7l8 6 8-6"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          marchisuan10@gmail.com
-        </a>
-      </div>
-    </nav>
-
-    <!-- Mobile header -->
-    <header
-      class="mobile-header fixed inset-x-0 top-0 z-50 border-b border-gray-200/70 bg-white/90 backdrop-blur-md lg:hidden"
-    >
+      </header>
+      <!-- ─────────────── Mobile full-screen menu ─────────────── -->
       <div
-        class="mx-auto flex max-w-3xl items-center justify-between px-6 py-3"
-      >
-        <a href="index.html" class="font-pixel text-[14px]">Marc Hisu-an</a>
-        <button
-          type="button"
-          onclick="openMobileNav()"
-          aria-label="Open menu"
-          class="-mr-1 p-1 text-gray-700 hover:text-ink"
-        >
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M4 7h16M4 12h16M4 17h16"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Mobile menu (unchanged) -->
-    <div
-      id="mobileNav"
-      class="fixed inset-0 hidden flex-col bg-white lg:hidden"
-      style="z-index: 60"
-    >
-      <div
-        class="flex items-center justify-between border-b border-gray-200 px-6 py-3"
-      >
-        <a href="index.html" class="font-pixel text-[14px]">Marc Hisu-an</a>
-        <button
-          type="button"
-          onclick="closeMobileNav()"
-          aria-label="Close menu"
-          class="-mr-1 p-1 text-gray-700 hover:text-ink"
-        >
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M5 5l14 14M19 5L5 19"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            />
-          </svg>
-        </button>
-      </div>
-      <div
-        class="flex flex-1 flex-col overflow-y-auto px-7 py-8 font-mono text-[16px]"
+        id="mobileNav"
+        class="fixed inset-0 z-[60] hidden flex-col bg-white lg:hidden"
       >
         <div
-          class="mnav-group flex flex-col gap-4"
-          style="transition-delay: 0.05s"
+          class="flex items-center justify-between border-b border-gray-200 px-6 py-3"
         >
-          <a
-            href="#project"
+          <a href="index.html" class="font-pixel text-[14px]">Marc Hisu-an</a>
+          <button
+            type="button"
             onclick="closeMobileNav()"
-            class="w-fit text-gray-700 hover:text-ink"
-            >Project</a
+            aria-label="Close menu"
+            class="-mr-1 p-1 text-gray-700 hover:text-ink"
           >
-          <a
-            href="#skills"
-            onclick="closeMobileNav()"
-            class="w-fit text-gray-700 hover:text-ink"
-            >Skills</a
-          >
-          <a
-            href="#certification"
-            onclick="closeMobileNav()"
-            class="w-fit text-gray-700 hover:text-ink"
-            >Certification</a
-          >
-          <a
-            href="#education"
-            onclick="closeMobileNav()"
-            class="w-fit text-gray-700 hover:text-ink"
-            >Education</a
-          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 5l14 14M19 5L5 19"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
         </div>
-        <div class="my-5 h-px bg-gray-200"></div>
-        <div class="mnav-group" style="transition-delay: 0.11s">
-          <div class="theme-switch" role="group" aria-label="Theme">
-            <button
-              type="button"
-              data-theme-opt="system"
-              onclick="setTheme('system', event)"
-              class="theme-opt"
-              title="System"
-              aria-label="System theme"
+        <div
+          class="flex flex-1 flex-col overflow-y-auto px-7 py-8 font-mono text-[16px]"
+        >
+          <div
+            class="mnav-group flex flex-col gap-4"
+            data-spa-sync
+            style="transition-delay: 0.17s"
+          >
+            <a
+              href="#project"
+              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
             >
-              <svg viewBox="0 0 24 24" fill="none">
-                <rect
-                  x="3"
-                  y="4"
-                  width="18"
-                  height="13"
-                  rx="2"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <path
-                  d="M9 21h6M12 17v4"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              data-theme-opt="light"
-              onclick="setTheme('light', event)"
-              class="theme-opt"
-              title="Light"
-              aria-label="Light theme"
+              Project</a
             >
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <path
-                  d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-            <button
-              type="button"
-              data-theme-opt="dark"
-              onclick="setTheme('dark', event)"
-              class="theme-opt"
-              title="Dark"
-              aria-label="Dark theme"
+            <a
+              href="#skills"
+              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
             >
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
+              Skills</a
+            >
+            <a
+              href="#certifications"
+              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
+            >
+              Certifications</a
+            >
+            <a
+              href="#education"
+              class="relative inline-flex w-fit items-center gap-3 text-gray-700 hover:text-ink"
+            >
+              Education</a
+            >
+            <a
+              href="#github"
+              class="relative inline-flex w-fit items-center gap-2.5 text-gray-500 hover:text-ink"
+            >
+              Github</a
+            >
           </div>
-          <div class="mt-6 shrink-0" style="padding-right: 29px">
-            <p class="mt-5 text-[12px] leading-relaxed text-gray-400">
+          <div class="my-5 h-px bg-gray-200"></div>
+          <div>
+            <div class="mb-4 flex items-center gap-2">
+              <div class="theme-switch" role="group" aria-label="Theme">
+                <button
+                  type="button"
+                  data-theme-opt="system"
+                  onclick="setTheme('system', event)"
+                  class="theme-opt"
+                  title="System"
+                  aria-label="System theme"
+                >
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect
+                      x="3"
+                      y="4"
+                      width="18"
+                      height="13"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    />
+                    <path
+                      d="M9 21h6M12 17v4"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-theme-opt="light"
+                  onclick="setTheme('light', event)"
+                  class="theme-opt"
+                  title="Light"
+                  aria-label="Light theme"
+                >
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    />
+                    <path
+                      d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-theme-opt="dark"
+                  onclick="setTheme('dark', event)"
+                  class="theme-opt"
+                  title="Dark"
+                  aria-label="Dark theme"
+                >
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M20 13.6A8 8 0 1 1 10.4 4a6.2 6.2 0 0 0 9.6 9.6z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p class="text-[12px] leading-relaxed text-gray-400">
               Questions, ideas, or project suggestions? Email me at
             </p>
             <a
-              href="https://mail.google.com/mail/?view=cm&to=marchisuan10@gmail.com"
-              target="_blank"
-              rel="noopener"
-              data-guide="email"
-              class="mt-1.5 ml-auto mr-px flex w-fit items-center gap-2 font-mono text-[13px] text-ink hover:text-gray-500"
+              href="mailto:marchisuan10@gmail.com"
+              class="mt-1.5 inline-flex w-fit items-center gap-2 text-[14px] text-ink hover:text-gray-500"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -936,19 +1383,61 @@
         </div>
       </div>
     </div>
+    <script>
+      function openMobileNav() {
+        const m = document.getElementById("mobileNav");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+        document.documentElement.style.overflow = "hidden";
 
-    <main id="top" class="relative z-10 lg:pl-56">
+        requestAnimationFrame(() => m.classList.add("is-open"));
+      }
+
+      function closeMobileNav() {
+        const m = document.getElementById("mobileNav");
+
+        m.classList.remove("is-open");
+        document.documentElement.style.overflow = "";
+
+        setTimeout(() => {
+          m.classList.add("hidden");
+          m.classList.remove("flex");
+        }, 300);
+      }
+
+      // Close menu after clicking a section link
+      document.querySelectorAll("#mobileNav a[href^='#']").forEach((link) => {
+        link.addEventListener("click", () => {
+          closeMobileNav();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const m = document.getElementById("mobileNav");
+
+          if (m && !m.classList.contains("hidden")) {
+            closeMobileNav();
+          }
+        }
+      });
+    </script>
+    <script type="module" src="javascript/script.js"></script>
+    <!-- ─────────────── Contained content ─────────────── -->
+    <main id="top" class="relative z-10 site-main">
       <div class="mx-auto max-w-2xl px-6">
-        <!-- Hero -->
+        <!-- ── Hero ── -->
         <section class="relative pt-20 pb-16 sm:pt-28">
           <div
-            class="grid gap-9 sm:grid-cols-[18rem_1fr] sm:items-start sm:gap-10"
+            class="grid gap-9 sm:grid-cols-[18rem_1fr] sm:items-stretch sm:gap-10"
           >
-            <div class="reveal d1 mx-auto w-full max-w-[18rem] sm:mx-0">
+            <!-- Photo column -->
+            <div class="reveal d1 w-full sm:max-w-[18rem]">
               <div class="relative">
                 <img
                   id="profile-gaze"
                   src="image/profile.png"
+                  data-gaze-version="1797185207"
                   data-direction="center"
                   alt="Marc Hisu-an"
                   width="402"
@@ -956,90 +1445,34 @@
                   loading="eager"
                   decoding="async"
                   fetchpriority="high"
-                  class="block h-auto w-full select-none"
+                  class="profile-fade block h-auto w-full select-none"
                   draggable="false"
                 />
               </div>
             </div>
-            <div>
+            <!-- Text column: on wider screens it spans the photo's height, socials pinned to its bottom edge -->
+            <div class="sm:flex sm:h-full sm:flex-col">
               <h1
-                data-guide="name"
-                class="reveal d2 font-pixel text-3xl leading-none whitespace-nowrap sm:text-[2.6rem]"
+                class="reveal d2 font-pixel text-3xl leading-none sm:text-[2.15rem]"
               >
                 Marc Hisu-an
               </h1>
-              <p class="intro-copy reveal d3 mt-6 text-[15px] text-gray-600">
-                I'm a BSIT student from PLV and an aspiring
-                <span class="intro-tag">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-2 18" />
-                  </svg>
-                  software
-                </span>
-                developer and
-                <span class="intro-tag">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4"
-                    />
-                  </svg>
-                  cybersecurity
-                </span>
-                enthusiast. I build simple
-                <span class="intro-tag">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM7 9l3 3-3 3m5 0h5"
-                    />
-                  </svg>
-                  crud systems
-                </span>
-                and keep learning
-                <span class="intro-tag">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M7 10h3V7L6.5 3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1-3 3l-6-6a6 6 0 0 1-8-8L7 10Z"
-                    />
-                  </svg>
-                  new tools
-                </span>
-                and techniques for my future career.
+              <p
+                class="intro-copy reveal d3 mt-6 text-[15px] text-gray-600 sm:mt-3.5 sm:text-[13.5px]"
+              >
+                I'm a BSIT student from PLV with a passion for software
+                development and cybersecurity. I build applications and explore
+                emerging technologies.
               </p>
+              <p
+                class="intro-copy reveal d4 mt-5 text-[15px] text-gray-600 sm:mt-2 sm:text-[13.5px]"
+              >
+                I'm driven by curiosity, continuous learning, and turning ideas
+                into practical solutions.
+              </p>
+              <!-- social links -->
               <div
-                data-guide="socials"
-                class="reveal d5 mt-7 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[12px] text-gray-500"
+                class="reveal d5 mt-7 flex flex-wrap sm:mt-auto sm:pt-3 items-center gap-x-3 gap-y-1.5 font-mono text-[12px] text-gray-500"
               >
                 <a
                   href="https://github.com/hisuyum"
@@ -1066,8 +1499,7 @@
             </div>
           </div>
         </section>
-
-        <!-- More Information -->
+        <!-- ── Affiliations ── -->
         <section
           aria-label="Affiliations"
           class="border-t border-gray-200 py-5"
@@ -1113,15 +1545,15 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <path d="M3 9h18" />
-                <path d="m10 13-2 2 2 2" />
-                <path d="m14 13 2 2-2 2" />
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <path d="M11 18h2" />
+                <path d="M10 8l-2 3l2 3" />
+                <path d="M14 8l2 3l-2 3" />
               </svg>
               <span class="min-w-0 font-mono leading-tight">
                 <span class="block text-[12px] font-semibold"
@@ -1170,7 +1602,6 @@
 
         <!-- Stats -->
         <section
-          data-guide="stats"
           class="grid grid-cols-3 divide-x divide-gray-200 border-t border-gray-200"
         >
           <div class="py-6 pr-3 sm:pr-5">
@@ -1204,13 +1635,12 @@
             </div>
           </div>
         </section>
-
+        <!-- ── halftone divider ── -->
         <div
           aria-hidden="true"
           class="halftone halftone-wide mask-fade-x my-2 h-6 w-full opacity-[0.18]"
         ></div>
-
-        <!-- 01 Project -->
+        <!-- ── Projects ── -->
         <section id="project" class="py-14">
           <div class="mb-8 flex items-baseline justify-between">
             <h2 class="font-pixel text-sm text-gray-400">01 — project</h2>
@@ -1220,7 +1650,7 @@
               class="deck-card is-center rounded-2xl border border-gray-200 bg-white p-5"
               role="button"
               tabindex="0"
-              aria-label="Show Tic Tac Toe"
+              aria-label="Show Tarsi — Budget Tracker"
               onclick="activateCard(this)"
               onkeydown="
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -1270,7 +1700,6 @@
             </article>
           </div>
         </section>
-
         <!-- 02 Skills -->
         <section id="skills" class="py-14">
           <div class="mb-8 flex items-baseline justify-between">
@@ -1358,11 +1787,12 @@
             </div>
           </div>
         </section>
-
         <!-- 03 Certification -->
-        <section id="certification" class="py-14">
+        <section id="certifications" class="py-14">
           <div class="mb-8 flex items-baseline justify-between">
-            <h2 class="font-pixel text-sm text-gray-400">03 — certification</h2>
+            <h2 class="font-pixel text-sm text-gray-400">
+              03 — certifications
+            </h2>
           </div>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <a
@@ -1519,7 +1949,6 @@
             </a>
           </div>
         </section>
-
         <!-- 04 Education -->
         <section id="education" class="py-14">
           <div class="mb-6 flex items-baseline justify-between">
@@ -1564,88 +1993,180 @@
             </div>
           </div>
         </section>
+        <!-- 05 — github activity -->
+
+        <!-- ── GitHub contributions (halftone) ── -->
+        <section id="github" class="py-14">
+          <div class="mb-6 flex items-baseline justify-between">
+            <h2 class="font-pixel text-sm text-gray-400">05 — github</h2>
+
+            <a
+              href="https://github.com/hisuyum"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-[11px] uppercase tracking-wider text-gray-500 hover:text-ink"
+            >
+              @hisuyum ↗
+            </a>
+          </div>
+
+          <a
+            href="https://github.com/hisuyum"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block"
+            aria-label="View my GitHub profile"
+          >
+            <svg
+              id="github-contribution-grid"
+              viewBox="0 0 689 91"
+              class="h-auto w-full text-ink"
+              preserveAspectRatio="xMidYMid meet"
+              role="img"
+              aria-label="GitHub contribution graph"
+            ></svg>
+          </a>
+
+          <p
+            id="github-contribution-total"
+            class="mt-4 font-mono text-[11px] uppercase tracking-wider text-gray-400"
+          >
+            GitHub contributions · @hisuyum
+          </p>
+        </section>
+
+        <script>
+          (() => {
+            const username = "hisuyum";
+
+            const svg = document.getElementById("github-contribution-grid");
+            const totalText = document.getElementById(
+              "github-contribution-total",
+            );
+
+            if (!svg || !totalText) return;
+
+            const NS = "http://www.w3.org/2000/svg";
+            const SPACING = 13;
+            const START_X = 6.5;
+            const START_Y = 6.5;
+
+            function renderContributions(contributions) {
+              svg.innerHTML = "";
+
+              contributions.forEach((day) => {
+                const date = new Date(day.date + "T00:00:00");
+
+                const firstDate = new Date(contributions[0].date + "T00:00:00");
+
+                firstDate.setDate(firstDate.getDate() - firstDate.getDay());
+
+                const week = Math.floor(
+                  (date - firstDate) / (7 * 24 * 60 * 60 * 1000),
+                );
+
+                const weekday = date.getDay();
+                const count = day.count;
+
+                // Circle sizes based on contribution count.
+                let radius;
+                let opacity;
+
+                if (count === 0) {
+                  radius = 1.1;
+                  opacity = 0.12;
+                } else if (count === 1) {
+                  radius = 2.7;
+                  opacity = 0.92;
+                } else if (count <= 3) {
+                  radius = 3.8;
+                  opacity = 0.92;
+                } else if (count === 4) {
+                  radius = 4.8;
+                  opacity = 0.92;
+                } else {
+                  radius = 5.7;
+                  opacity = 0.92;
+                }
+
+                const circle = document.createElementNS(NS, "circle");
+
+                circle.setAttribute("cx", START_X + week * SPACING);
+                circle.setAttribute("cy", START_Y + weekday * SPACING);
+                circle.setAttribute("r", radius);
+                circle.setAttribute("fill", "currentColor");
+                circle.setAttribute("opacity", opacity);
+
+                const title = document.createElementNS(NS, "title");
+
+                title.textContent = `${day.date}: ${count} contribution${count === 1 ? "" : "s"}`;
+
+                circle.appendChild(title);
+                svg.appendChild(circle);
+              });
+            }
+
+            // Display an initial graph immediately.
+            const today = new Date();
+            const initialData = [];
+
+            for (let i = 364; i >= 0; i--) {
+              const date = new Date(today);
+
+              date.setDate(today.getDate() - i);
+
+              initialData.push({
+                date: date.toISOString().slice(0, 10),
+                count: 0,
+              });
+            }
+
+            renderContributions(initialData);
+
+            // Fetch actual GitHub contributions.
+            async function updateGitHubActivity() {
+              try {
+                const response = await fetch(
+                  `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+                );
+
+                if (!response.ok) {
+                  throw new Error("Unable to fetch GitHub contributions.");
+                }
+
+                const data = await response.json();
+
+                if (!data.contributions) {
+                  throw new Error("Invalid contribution data.");
+                }
+
+                renderContributions(data.contributions);
+
+                const total =
+                  data.total?.lastYear ??
+                  data.contributions.reduce((sum, day) => sum + day.count, 0);
+
+                totalText.textContent = `${total.toLocaleString()} contributions in the last year`;
+              } catch (error) {
+                console.error("GitHub activity error:", error);
+
+                totalText.textContent = "GitHub activity · @hisuyum";
+              }
+            }
+
+            updateGitHubActivity();
+
+            // Refresh every hour.
+            setInterval(updateGitHubActivity, 60 * 60 * 1000);
+          })();
+        </script>
+
+        <!-- ── bottom halftone fade ── -->
+        <div
+          aria-hidden="true"
+          class="halftone halftone-wide mask-fade-x mb-16 mt-2 h-10 w-full opacity-[0.15]"
+        ></div>
       </div>
     </main>
-
-    <script>
-      function openMobileNav() {
-        const m = document.getElementById("mobileNav");
-        m.classList.remove("hidden");
-        m.classList.add("flex");
-        document.documentElement.style.overflow = "hidden";
-        requestAnimationFrame(() => m.classList.add("is-open"));
-      }
-
-      function refreshPage(e) {
-        e.preventDefault();
-
-        // Remove the section hash from the URL
-        history.replaceState(null, "", location.pathname + location.search);
-
-        // Reload the page
-        location.reload();
-      }
-
-      function closeMobileNav() {
-        const m = document.getElementById("mobileNav");
-        m.classList.remove("is-open");
-        document.documentElement.style.overflow = "";
-        setTimeout(() => {
-          m.classList.add("hidden");
-          m.classList.remove("flex");
-        }, 300);
-      }
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          const m = document.getElementById("mobileNav");
-          if (m && !m.classList.contains("hidden")) closeMobileNav();
-        }
-      });
-
-      function activateCard(card) {
-        if (card.classList.contains("is-center")) return;
-        const deck = card.closest("[data-deck]");
-        const center = deck.querySelector(".deck-card.is-center");
-        const slot = card.classList.contains("is-left")
-          ? "is-left"
-          : "is-right";
-        center.classList.remove("is-center");
-        center.classList.add(slot);
-        card.classList.remove("is-left", "is-right");
-        card.classList.add("is-center");
-      }
-
-      // Fit the sidebar email: icon next to text, filling the width between the 28px left padding and the 29px right gap
-      (function () {
-        function fitEmail() {
-          var link = document.querySelector(
-            'nav[data-guide="sidebar"] .nav-email',
-          );
-          if (!link || link.offsetParent === null) return;
-          var text = link.querySelector(".nav-email-text");
-          var icon = link.querySelector("svg");
-          var gap = 6;
-          text.style.setProperty("font-size", "inherit", "important");
-          text.style.setProperty("letter-spacing", "normal", "important");
-          text.style.setProperty("margin", "0", "important");
-          text.style.setProperty("padding", "0", "important");
-          link.style.setProperty("font-size", "100px", "important");
-          var textW = text.getBoundingClientRect().width;
-          var iconW = icon.getBoundingClientRect().width;
-          var avail = link.getBoundingClientRect().width;
-          var size = ((avail - gap) * 100) / (textW + iconW);
-          link.style.setProperty(
-            "font-size",
-            Math.floor(size * 100) / 100 - 0.05 + "px",
-            "important",
-          );
-        }
-        window.addEventListener("load", fitEmail);
-        window.addEventListener("resize", fitEmail);
-        if (document.fonts && document.fonts.ready)
-          document.fonts.ready.then(fitEmail);
-        document.addEventListener("DOMContentLoaded", fitEmail);
-      })();
-    </script>
   </body>
 </html>
